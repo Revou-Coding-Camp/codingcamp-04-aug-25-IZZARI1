@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>To-Do List</h1>
+        <p class="subtitle">mempermudah hidup anda</p>
+      </header>
+
+      <!-- Stat box -->
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-title">Total</div>
+          <div id="totalCount" class="stat-value">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Selesai</div>
+          <div id="doneCount" class="stat-value">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Belum</div>
+          <div id="pendingCount" class="stat-value">0</div>
+        </div>
+      </section>
+
+      <!-- Form tambah task -->
+      <form id="todoForm" class="todo-form" novalidate>
+        <input
+          id="taskInput"
+          class="input task"
+          type="text"
+          placeholder="Ada Tugas Apa Hari ini..."
+          required
+        />
+        <input id="dateInput" class="input date" type="date" required />
+        <button type="submit" id="addBtn" class="btn add">+</button>
+      </form>
+
+      <!-- Search & filter -->
+      <section class="controls">
+        <input
+          id="searchInput"
+          class="input search"
+          type="search"
+          placeholder="Cari tugas... (Ctrl+F)"
+        />
+        <div class="filter-group">
+          <select id="statusFilter" class="input select">
+            <option value="all">Semua</option>
+            <option value="pending">Belum</option>
+            <option value="done">Selesai</option>
+          </select>
+          <button id="deleteAll" class="btn danger">Hapus Semua</button>
+        </div>
+      </section>
+
+      <!-- List -->
+      <section>
+        <table class="todo-table" aria-live="polite">
+          <thead>
+            <tr>
+              <th>Tugas</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="todoList">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+
+        <p id="emptyMsg" class="empty">Tidak ada tugas ditemukan</p>
+      </section>
+
+      <footer class="footer">
+        <small>Made with ❤️ — oleh Fazari</small>
+      </footer>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
